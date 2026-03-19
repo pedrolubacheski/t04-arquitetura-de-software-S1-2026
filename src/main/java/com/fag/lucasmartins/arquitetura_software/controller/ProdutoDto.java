@@ -10,23 +10,11 @@ public class ProdutoDto {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public Integer getEstoque() {
         return estoque;
     }
 
-    public void setEstoque(Integer estoque) {
-        this.estoque = estoque;
-    }
-
     public double getPreco() {
         return preco;
-    }
-
-    public void setPreco(double preco) {
-        this.preco = preco;
     }
 }

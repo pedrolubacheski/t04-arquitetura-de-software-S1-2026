@@ -20,12 +20,12 @@ public class ProdutoController {
     @PostMapping
     public ResponseEntity<?> cadastrar(@RequestBody ProdutoDto dto) {
         try {
-            ProdutoBo produto = ProdutoMapper.toBO(dto);
-            ProdutoBo salvo = service.cadastrar(produto);
+            ProdutoBo bo = ProdutoMapper.toBO(dto);
+            ProdutoBo salvo = service.cadastrar(bo);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
 
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }

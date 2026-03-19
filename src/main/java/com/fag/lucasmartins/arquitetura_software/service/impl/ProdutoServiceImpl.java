@@ -2,6 +2,7 @@ package com.fag.lucasmartins.arquitetura_software.service.impl;
 
 import com.fag.lucasmartins.arquitetura_software.model.bo.ProdutoBo;
 import com.fag.lucasmartins.arquitetura_software.repository.ProdutoRepository;
+import com.fag.lucasmartins.arquitetura_software.repository.entity.ProdutoEntity;
 import com.fag.lucasmartins.arquitetura_software.service.ProdutoService;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,16 @@ public class ProdutoServiceImpl implements ProdutoService {
 
     @Override
     public ProdutoBo cadastrar(ProdutoBo produto) {
-        repository.salvar(produto);
+
+        ProdutoEntity entity = new ProdutoEntity(
+                produto.getNome(),
+                produto.getPreco(),
+                produto.getPrecoFinal(),
+                produto.getEstoque()
+        );
+
+        repository.salvar(entity);
+
         return produto;
     }
 }
